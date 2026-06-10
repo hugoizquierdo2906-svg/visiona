@@ -4,29 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NEONIX</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    :root {
-      --crimson: #9b1c3a;
-      --crimson-dark: #7a1530;
-      --crimson-mid: #b02040;
-      --crimson-light: #c4294f;
-      --bg: #6b0f24;
-      --text: #fff;
-      --muted: rgba(255,255,255,0.7);
-    }
-
     html, body {
-      height: 100%;
+      width: 100%; height: 100%;
       font-family: 'Inter', sans-serif;
-      background: radial-gradient(ellipse at 60% 40%, #b01c38 0%, #7a1030 40%, #4a0818 100%);
-      color: var(--text);
+      background: #8c1a30;
+      color: #fff;
       overflow: hidden;
     }
 
-    /* ── WRAPPER ── */
+    /* ─── PAGE SHELL ─── */
     .page {
       width: 100vw;
       height: 100vh;
@@ -34,200 +24,203 @@
       flex-direction: column;
       position: relative;
       overflow: hidden;
+      /* deep crimson bg with subtle vignette */
+      background:
+        radial-gradient(ellipse 90% 90% at 75% 35%, #c0243e 0%, #95162e 30%, #700f22 60%, #4d0815 100%);
     }
 
-    /* ── DECORATIVE CIRCLES ── */
-    .deco-circle {
+    /* ─── DECORATIVE ARCS (centred on the woman's head ~75% 45%) ─── */
+    .arc {
       position: absolute;
       border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.10);
       pointer-events: none;
+      /* anchor at hero-image centre */
+      right: -40px;
+      top: 50%;
+      transform: translateY(-55%);
     }
-    .deco-circle-1 { width: 520px; height: 520px; right: 100px; top: -60px; }
-    .deco-circle-2 { width: 700px; height: 700px; right: 10px;  top: -150px; }
-    .deco-circle-3 { width: 900px; height: 900px; right: -100px; top: -260px; }
+    .arc-1 { width: 340px; height: 340px; }
+    .arc-2 { width: 520px; height: 520px; border-color: rgba(255,255,255,0.07); }
+    .arc-3 { width: 700px; height: 700px; border-color: rgba(255,255,255,0.05); }
+    .arc-4 { width: 900px; height: 900px; border-color: rgba(255,255,255,0.03); }
 
-    /* ── NAV ── */
+    /* ─── NAV ─── */
     nav {
+      position: relative;
+      z-index: 20;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 28px 52px 0;
-      position: relative;
-      z-index: 10;
+      padding: 30px 56px 0;
     }
 
     .nav-links {
       display: flex;
-      gap: 36px;
+      gap: 40px;
       list-style: none;
     }
-
     .nav-links a {
-      color: rgba(255,255,255,0.85);
+      color: rgba(255,255,255,0.80);
       text-decoration: none;
       font-size: 14px;
       font-weight: 400;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
       transition: color .2s;
     }
     .nav-links a:hover { color: #fff; }
 
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
 
-    .btn-menu {
-      background: rgba(255,255,255,0.15);
+    .btn-pill {
+      background: rgba(255,255,255,0.18);
       border: none;
-      border-radius: 20px;
+      border-radius: 999px;
       color: #fff;
       font-size: 13px;
-      font-family: 'Inter', sans-serif;
-      padding: 8px 18px;
+      font-family: inherit;
+      padding: 8px 20px;
       cursor: pointer;
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(10px);
       transition: background .2s;
     }
-    .btn-menu:hover { background: rgba(255,255,255,0.22); }
+    .btn-pill:hover { background: rgba(255,255,255,0.26); }
 
-    .btn-dots {
-      background: rgba(255,255,255,0.12);
+    .btn-circle {
+      background: rgba(255,255,255,0.14);
       border: none;
       border-radius: 50%;
-      width: 34px; height: 34px;
+      width: 36px; height: 36px;
       display: flex; align-items: center; justify-content: center;
       cursor: pointer;
-      color: #fff;
-      font-size: 16px;
+      color: rgba(255,255,255,0.8);
       transition: background .2s;
     }
-    .btn-dots:hover { background: rgba(255,255,255,0.22); }
+    .btn-circle:hover { background: rgba(255,255,255,0.24); }
+    .btn-circle svg { width: 14px; height: 4px; fill: currentColor; }
 
-    /* ── HERO ── */
+    /* ─── HERO ─── */
     .hero {
       flex: 1;
+      position: relative;
+      z-index: 10;
       display: flex;
       align-items: center;
-      padding: 0 52px;
-      position: relative;
-      z-index: 5;
+      padding: 0 56px;
     }
 
-    .hero-content {
-      max-width: 420px;
+    /* right image */
+    .hero-img-wrap {
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 62%;
+      pointer-events: none;
     }
+    .hero-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 15%;
+      /* fade left edge into bg */
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 22%, rgba(0,0,0,1) 48%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 22%, rgba(0,0,0,1) 48%);
+    }
+
+    /* text */
+    .hero-text { position: relative; z-index: 2; max-width: 430px; }
 
     .hero-title {
-      font-size: clamp(56px, 8vw, 96px);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1;
-      margin-bottom: 18px;
-      text-shadow: 0 2px 30px rgba(0,0,0,0.3);
+      font-size: clamp(60px, 7.5vw, 100px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 0.95;
+      margin-bottom: 20px;
+      /* slight text-shadow for depth */
+      text-shadow: 0 4px 40px rgba(0,0,0,0.25);
     }
 
-    .hero-sub {
+    .hero-tagline {
       font-size: 13.5px;
       font-weight: 300;
-      line-height: 1.6;
-      color: rgba(255,255,255,0.8);
-      max-width: 300px;
-      margin-bottom: 32px;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.75);
+      max-width: 290px;
+      margin-bottom: 34px;
     }
 
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
+    .hero-actions { display: flex; align-items: center; gap: 18px; }
 
+    /* Discover pill button */
     .btn-discover {
       display: flex;
       align-items: center;
       gap: 10px;
-      background: rgba(255,255,255,0.18);
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 22px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px;
       color: #fff;
       font-size: 13px;
-      font-family: 'Inter', sans-serif;
-      padding: 9px 20px;
+      font-family: inherit;
+      padding: 9px 10px 9px 22px;
       cursor: pointer;
       backdrop-filter: blur(8px);
       transition: background .2s;
     }
-    .btn-discover:hover { background: rgba(255,255,255,0.26); }
+    .btn-discover:hover { background: rgba(255,255,255,0.24); }
 
-    .btn-discover .dots-sm {
-      background: rgba(255,255,255,0.2);
-      border-radius: 50%;
-      width: 22px; height: 22px;
-      display: flex; align-items: center; justify-content: center;
+    .dot-badge {
+      background: rgba(255,255,255,0.18);
+      border-radius: 999px;
+      padding: 4px 9px;
       font-size: 11px;
+      letter-spacing: 0.04em;
+      color: rgba(255,255,255,0.9);
     }
 
+    /* Discord connect */
     .connect-link {
       display: flex;
       align-items: center;
-      gap: 8px;
-      color: rgba(255,255,255,0.75);
+      gap: 9px;
+      color: rgba(255,255,255,0.72);
       text-decoration: none;
       font-size: 13px;
       transition: color .2s;
     }
     .connect-link:hover { color: #fff; }
 
-    .discord-icon {
-      width: 22px; height: 22px;
-      background: rgba(255,255,255,0.15);
-      border-radius: 6px;
+    .discord-wrap {
+      width: 28px; height: 28px;
+      background: rgba(255,255,255,0.14);
+      border-radius: 8px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 13px;
     }
+    .discord-wrap svg { width: 15px; height: 15px; fill: #fff; }
 
-    /* ── HERO IMAGE ── */
-    .hero-image {
-      position: absolute;
-      right: 0; top: 0; bottom: 0;
-      width: 58%;
-      overflow: hidden;
-    }
-
-    .hero-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      mask-image: linear-gradient(to left, rgba(0,0,0,0.95) 40%, rgba(0,0,0,0) 100%);
-      -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0.95) 40%, rgba(0,0,0,0) 100%);
-    }
-
-    /* ── BOTTOM BAR ── */
+    /* ─── BOTTOM BAR ─── */
     .bottom-bar {
       position: relative;
-      z-index: 10;
-      background: rgba(80, 10, 25, 0.55);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid rgba(255,255,255,0.08);
+      z-index: 20;
       display: flex;
       align-items: stretch;
-      height: 88px;
+      height: 86px;
+      background: rgba(60, 5, 15, 0.50);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(255,255,255,0.09);
     }
 
-    .bottom-section {
+    .bb-sep { border-right: 1px solid rgba(255,255,255,0.09); }
+
+    /* Play trailer */
+    .bb-play {
       display: flex;
       align-items: center;
-      padding: 0 28px;
-      border-right: 1px solid rgba(255,255,255,0.08);
+      gap: 14px;
+      padding: 0 30px;
+      min-width: 190px;
     }
-    .bottom-section:last-child { border-right: none; }
-
-    /* play trailer */
     .play-btn {
-      width: 42px; height: 42px;
+      width: 44px; height: 44px;
       border-radius: 50%;
       background: rgba(255,255,255,0.15);
       border: none;
@@ -235,87 +228,84 @@
       cursor: pointer;
       color: #fff;
       font-size: 14px;
-      margin-right: 14px;
+      flex-shrink: 0;
       transition: background .2s;
     }
     .play-btn:hover { background: rgba(255,255,255,0.25); }
-
     .play-label {
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.8);
-    }
-
-    /* mission items */
-    .mission-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      flex: 1;
-      padding: 0 32px;
-    }
-
-    .mission-num {
-      font-size: 13px;
-      font-weight: 600;
-      color: rgba(255,255,255,0.5);
-      min-width: 16px;
-      padding-top: 1px;
-    }
-
-    .mission-text {
       font-size: 11px;
-      line-height: 1.6;
-      color: rgba(255,255,255,0.65);
-      max-width: 200px;
+      font-weight: 600;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
     }
 
-    /* arrow btn */
-    .arrow-btn {
-      width: 34px; height: 34px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.12);
-      border: none;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
-      color: #fff;
-      font-size: 14px;
-      margin-left: 16px;
-      transition: background .2s;
-    }
-    .arrow-btn:hover { background: rgba(255,255,255,0.22); }
-
-    /* social */
-    .social-icons {
+    /* Mission items */
+    .bb-mission {
       display: flex;
       align-items: center;
       gap: 14px;
+      flex: 1;
       padding: 0 28px;
     }
-
-    .social-icon {
-      color: rgba(255,255,255,0.7);
-      font-size: 15px;
-      text-decoration: none;
-      transition: color .2s;
-      display: flex; align-items: center;
+    .bb-num {
+      font-size: 22px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.30);
+      flex-shrink: 0;
+      line-height: 1;
     }
-    .social-icon:hover { color: #fff; }
+    .bb-copy {
+      font-size: 10.5px;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.58);
+      max-width: 210px;
+    }
+    .bb-arrow {
+      margin-left: auto;
+      flex-shrink: 0;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.10);
+      border: none;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: rgba(255,255,255,0.75);
+      font-size: 14px;
+      transition: background .2s;
+    }
+    .bb-arrow:hover { background: rgba(255,255,255,0.20); }
 
-    .social-icon svg { width: 16px; height: 16px; fill: currentColor; }
+    /* Social */
+    .bb-social {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 0 30px;
+    }
+    .soc-link {
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      display: flex; align-items: center;
+      transition: color .2s;
+    }
+    .soc-link:hover { color: #fff; }
+    .soc-link svg { width: 16px; height: 16px; fill: currentColor; }
+
+    /* X icon uses stroked path */
+    .soc-link.x svg { stroke: currentColor; fill: none; stroke-width: 1.8; }
   </style>
 </head>
 <body>
 <div class="page">
 
-  <!-- Decorative circles -->
-  <div class="deco-circle deco-circle-1"></div>
-  <div class="deco-circle deco-circle-2"></div>
-  <div class="deco-circle deco-circle-3"></div>
+  <!-- Arcs -->
+  <div class="arc arc-1"></div>
+  <div class="arc arc-2"></div>
+  <div class="arc arc-3"></div>
+  <div class="arc arc-4"></div>
 
-  <!-- NAV -->
+  <!-- ── NAV ── -->
   <nav>
     <ul class="nav-links">
       <li><a href="#">Home</a></li>
@@ -324,83 +314,94 @@
       <li><a href="#">Clients</a></li>
     </ul>
     <div class="nav-right">
-      <button class="btn-menu">Menu</button>
-      <button class="btn-dots">•••</button>
+      <button class="btn-pill">Menu</button>
+      <button class="btn-circle" aria-label="More options">
+        <!-- three dots -->
+        <svg viewBox="0 0 14 4"><circle cx="1.5" cy="2" r="1.5"/><circle cx="7" cy="2" r="1.5"/><circle cx="12.5" cy="2" r="1.5"/></svg>
+      </button>
     </div>
   </nav>
 
-  <!-- HERO -->
+  <!-- ── HERO ── -->
   <div class="hero">
-    <div class="hero-content">
+    <!-- Woman image -->
+    <div class="hero-img-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=1000&q=85&fit=crop"
+        alt="NEONIX hero model"
+        onerror="this.style.opacity=0"
+      />
+    </div>
+
+    <!-- Copy -->
+    <div class="hero-text">
       <h1 class="hero-title">NEONIX</h1>
-      <p class="hero-sub">We Innovate. We Secure. We Transform. Step into the future with our cutting-edge solutions.</p>
+      <p class="hero-tagline">We Innovate. We Secure. We Transform. Step into the future with our cutting-edge solutions.</p>
       <div class="hero-actions">
         <button class="btn-discover">
           Discover
-          <span class="dots-sm">•••</span>
+          <span class="dot-badge">• •</span>
         </button>
         <a href="#" class="connect-link">
-          <span class="discord-icon">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="white"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+          <span class="discord-wrap">
+            <svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
           </span>
           Connect with us
         </a>
       </div>
     </div>
-
-    <!-- Hero image — uses a placeholder red-toned image since we have no real asset -->
-    <div class="hero-image">
-      <img
-        src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=900&q=80"
-        alt="NEONIX hero"
-        onerror="this.style.display='none'"
-      />
-    </div>
   </div>
 
-  <!-- BOTTOM BAR -->
+  <!-- ── BOTTOM BAR ── -->
   <div class="bottom-bar">
-    <!-- Play trailer -->
-    <div class="bottom-section" style="min-width:180px;">
-      <button class="play-btn">&#9654;</button>
+
+    <!-- Play Trailer -->
+    <div class="bb-play bb-sep">
+      <button class="play-btn" aria-label="Play trailer">
+        <svg width="12" height="14" viewBox="0 0 12 14" fill="white"><path d="M0 0 L12 7 L0 14 Z"/></svg>
+      </button>
       <span class="play-label">Play Trailer</span>
     </div>
 
     <!-- Mission 1 -->
-    <div class="mission-item" style="border-right:1px solid rgba(255,255,255,0.08);">
-      <span class="mission-num">1</span>
-      <p class="mission-text">To deliver innovative and secure digital solutions, empowering businesses to excel and adapt in a rapidly evolving technological world.</p>
-      <button class="arrow-btn">&#8594;</button>
+    <div class="bb-mission bb-sep">
+      <span class="bb-num">1</span>
+      <p class="bb-copy">To deliver innovative and secure digital solutions, empowering businesses to excel and adapt in a rapidly evolving technological world.</p>
+      <button class="bb-arrow" aria-label="More">&#8594;</button>
     </div>
 
     <!-- Mission 2 -->
-    <div class="mission-item" style="border-right:1px solid rgba(255,255,255,0.08);">
-      <span class="mission-num">2</span>
-      <p class="mission-text">To be a global leader in digital innovation, transforming technology into seamless, secure experiences that enhance human potential worldwide.</p>
-      <button class="arrow-btn">&#8594;</button>
+    <div class="bb-mission bb-sep">
+      <span class="bb-num">2</span>
+      <p class="bb-copy">To be a global leader in digital innovation, transforming technology into seamless, secure experiences that enhance human potential worldwide.</p>
+      <button class="bb-arrow" aria-label="More">&#8594;</button>
     </div>
 
     <!-- Social icons -->
-    <div class="social-icons">
+    <div class="bb-social">
       <!-- Facebook -->
-      <a href="#" class="social-icon" title="Facebook">
+      <a href="#" class="soc-link" aria-label="Facebook">
         <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
       </a>
       <!-- LinkedIn -->
-      <a href="#" class="social-icon" title="LinkedIn">
-        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+      <a href="#" class="soc-link" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
       </a>
       <!-- Instagram -->
-      <a href="#" class="social-icon" title="Instagram">
-        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" style="fill:none;stroke:currentColor;stroke-width:2"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" style="stroke:currentColor;stroke-width:2"/></svg>
+      <a href="#" class="soc-link" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+        </svg>
       </a>
-      <!-- X / Twitter -->
-      <a href="#" class="social-icon" title="X">
-        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.736-8.849L1.254 2.25H8.08l4.259 5.63 5.905-5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      <!-- X -->
+      <a href="#" class="soc-link x" aria-label="X">
+        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.736-8.849L1.254 2.25H8.08l4.259 5.63 5.905-5.63z"/></svg>
       </a>
     </div>
-  </div>
 
+  </div>
 </div>
 </body>
 </html>
